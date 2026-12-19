@@ -150,53 +150,21 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section section-alt">
-      <div class="container">
-        <h2 class="section-title">Contact</h2>
-        <div class="grid-2 contact-grid">
-          <div class="card">
-            <h3>Connect With Me</h3>
-            <p>You can find me on the platforms below:</p>
-            <ul class="social-links">
-              <li>
-                <a href="https://github.com/unexploreddodger" target="_blank" rel="noopener noreferrer">
-                  GitHub: github.com/unexploreddodger
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/sarthak-tripathi-584a47434/" target="_blank" rel="noopener noreferrer">
-                  LinkedIn: sarthak-tripathi-584a47434
-                </a>
-              </li>
-            </ul>
-          </div>
+  <section id="contact"><h2>Contact Me</h2>
+ <p>Your details will be stored privately and used to reply
+ to your message. Do not submit sensitive information.</p>
+ <form id="contact-form" method="post"
+ action="https://script.google.com/macros/s/AKfycbyUqDQBImBGsDb92QlVWmFVdipGJZ8cfYptIgH2e0u5IJVBj00NCe_qiE36vri53WP8/exec">
+ <label for="name">Name</label>
+ <input id="name" name="name" required maxlength="100">
+ <label for="email">Email</label>
+ <input id="email" name="email" type="email" required maxlength="254">
+ <label for="message">Message</label>
+ <textarea id="message" name="message" required maxlength="2000"></textarea>
+ <button type="submit">Send Message</button>
+ </form>
+</section>
 
-          <div class="card">
-            <h3>Send a Message</h3>
-            <p class="demo-notice">
-              <strong>Note:</strong> This contact form is a <strong>demonstration</strong> only.
-              Messages are not stored or sent until database/backend connectivity is added.
-            </p>
-            <form id="contact-form" novalidate>
-              <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" placeholder="Your name" required />
-              </div>
-              <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="your.email@example.com" required />
-              </div>
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary btn-full">Send Message (Demo)</button>
-              <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Footer -->
