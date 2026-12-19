@@ -23,12 +23,14 @@ if (menuToggle && navLinks) {
   });
 }
 
-// Demonstration Contact Form validation (no backend connected yet)
+// Contact Form validation & Google Apps Script submission
 const contactForm = document.getElementById("contact-form");
 const formFeedback = document.getElementById("form-feedback");
 
-if (contactForm && formFeedback) {
-  contactForm.addEventListener("submit", (event) => {
+if (contactForm) {
+  const submitBtn = contactForm.querySelector('button[type="submit"]');
+
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const name = document.getElementById("name").value.trim();
@@ -36,21 +38,57 @@ if (contactForm && formFeedback) {
     const message = document.getElementById("message").value.trim();
 
     if (!name || !email || !message) {
-      formFeedback.textContent = "Please fill in your name, email, and message.";
-      formFeedback.className = "form-feedback error";
+      if (formFeedback) {
+        formFeedback.textContent = "Please fill in your name, email, and message.";
+        formFeedback.className = "form-feedback error";
+      }
       return;
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(email)) {
-      formFeedback.textContent = "Please enter a valid email address.";
-      formFeedback.className = "form-feedback error";
+      if (formFeedback) {
+        formFeedback.textContent = "Please enter a valid email address.";
+        formFeedback.className = "form-feedback error";
+      }
       return;
     }
 
-    formFeedback.textContent =
-      "Demo submission received! Note: No data was sent or saved because database connectivity is not yet added.";
-    formFeedback.className = "form-feedback success";
-    contactForm.reset();
+    // Disable button and show sending status
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+    }
+    if (formFeedback) {
+      formFeedback.textContent = "Sending your message...";
+      formFeedback.className = "form-feedback";
+    }
+
+    try {
+      const formData = new FormData(contactForm);
+
+      await fetch(contactForm.action, {
+        method: "POST",
+        body: formData,
+        mode: "no-cors", // Avoids browser CORS blocking on Apps Script redirects
+      });
+
+      if (formFeedback) {
+        formFeedback.textContent = "Thank you! Your message has been sent successfully.";
+        formFeedback.className = "form-feedback success";
+      }
+      contactForm.reset();
+    } catch (error) {
+      if (formFeedback) {
+        formFeedback.textContent = "Something went wrong. Please try again later.";
+        formFeedback.className = "form-feedback error";
+      }
+      console.error("Form submission error:", error);
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message";
+      }
+    }
   });
 }
